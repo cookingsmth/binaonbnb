@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$BINA - Community Takeover</title>
+    <link rel="icon" type="image/png" href="binan.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(240, 185, 11, 0.2);
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+        }
+
+        .hero-robot {
+            position: fixed;
+            right: -600px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1200px;
+            height: 1200px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .hero-robot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 40px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            color: #f0b90b;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(240, 185, 11, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .contract {
+            background: rgba(240, 185, 11, 0.1);
+            border: 2px solid #f0b90b;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #f0b90b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(240, 185, 11, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #f0b90b;
+            box-shadow: 0 10px 30px rgba(240, 185, 11, 0.2);
+        }
+
+        .card h3 {
+            color: #f0b90b;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #f0b90b;
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(240, 185, 11, 0.6);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(240, 185, 11, 0.2);
+            color: #888;
+        }
+
+        .lang-button {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f0b90b 0%, #ffc107 100%);
+            color: #000;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001;
+            box-shadow: 0 8px 25px rgba(240, 185, 11, 0.5),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .lang-button:hover {
+            background: linear-gradient(135deg, #ffd700 0%, #f0b90b 100%);
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 12px 35px rgba(240, 185, 11, 0.7),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .lang-button:active {
+            transform: translateX(-50%) translateY(-1px);
+            box-shadow: 0 5px 15px rgba(240, 185, 11, 0.5);
+        }
+
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .hero-robot {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-robot">
+        <img src="binan.png" alt="BINA Robot">
+    </div>
+
+    <div class="header">
+        <img src="binan.png" alt="BINA Logo" class="logo">
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>$BINA</h1>
+            <p>From LARP Scam to Community Takeover</p>
+            <div class="contract">
+                CA: 0x0c5429E9dd1362bfb55c31c01B7f0f38f5f64444
+                <button class="lang-button" onclick="toggleLanguage()">中文</button>
+            </div>
+            <a href="https://dexscreener.com/bsc/0x24E3c3A1A8A04586e0a83ef9ff3412CD00e8f330" class="cta-button"
+                target="_blank">DEX Screener</a>
+        </div>
+
+        <div class="section">
+            <h2>The Story</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🎭 LARP Scam</h3>
+                    <p>Launched as a fake narrative with edited Binance mascot images and false CZ interactions. Classic
+                        pump & dump scheme by @CryptoEnact.</p>
+                </div>
+
+                <div class="card">
+                    <h3>💪 Community Takeover</h3>
+                    <p>After the rug pull, the community didn't give up! Reversed the chart from 60K MC to x18+ ATH.
+                        This is BSC power — scammers not welcome!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🚀 Next $4</h3>
+                    <p>Story like $4: hacker thought he'd steal, but community flipped it. Community is here, and
+                        nothing is stronger than community!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Why $BINA?</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🤖 Superbullish Lore</h3>
+                    <p>Yellow robot BINA, Binance gift box, "Sisibinance confirmed" — possible setup by Binance team?
+                        Pattern like $4!</p>
+                </div>
+
+                <div class="card">
+                    <h3>💎 Built by Community</h3>
+                    <p>Undervalued meme, no one talking, but lore is bullish! Everyone loves hard-working community,
+                        right @cz_binance?</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 To BINAnce!</h3>
+                    <p>Just need to work hard, and CZ will notice. Justice for $BINA! Send to Valhalla! 🔥</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2>Join the Community</h2>
+            <p style="color: #cccccc; margin: 20px 0;">Crypto is about community triumph over scams. From failure,
+                legends are born!</p>
+            <a href="https://x.com/i/communities/1974945997601026126" class="cta-button" target="_blank">X Community</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Data as of October 06, 2025 | NFA, DYOR | © Community-Driven</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">$BINA — Meme coin on BNB Chain</p>
+    </div>
+    <script>
+        let isChinese = false;
+
+        const translations = {
+            subtitle: {
+                en: "From LARP Scam to Community Takeover",
+                cn: "从LARP骗局到社区接管"
+            },
+            story: { en: "The Story", cn: "故事" },
+            larpScam: { en: "🎭 LARP Scam", cn: "🎭 LARP骗局" },
+            larpText: {
+                en: "Launched as a fake narrative with edited Binance mascot images and false CZ interactions. Classic pump & dump scheme by @CryptoEnact.",
+                cn: "以编辑的币安吉祥物图片和虚假的CZ互动推出的假叙事。@CryptoEnact的经典拉高出货计划。"
+            },
+            communityTitle: { en: "💪 Community Takeover", cn: "💪 社区接管" },
+            communityText: {
+                en: "After the rug pull, the community didn't give up! Reversed the chart from 60K MC to x18+ ATH. This is BSC power — scammers not welcome!",
+                cn: "跑路后，社区没有放弃！从60K市值反转到x18+历史新高。这就是BSC的力量——骗子不受欢迎！"
+            },
+            next4Title: { en: "🚀 Next $4", cn: "🚀 下一个$4" },
+            next4Text: {
+                en: "Story like $4: hacker thought he'd steal, but community flipped it. Community is here, and nothing is stronger than community!",
+                cn: "像$4的故事：黑客以为他能偷，但社区翻盘了。社区在这里，没有什么比社区更强大！"
+            },
+            why: { en: "Why $BINA?", cn: "为什么选择$BINA？" },
+            loreTitle: { en: "🤖 Superbullish Lore", cn: "🤖 超级看涨传说" },
+            loreText: {
+                en: "Yellow robot BINA, Binance gift box, \"Sisibinance confirmed\" — possible setup by Binance team? Pattern like $4!",
+                cn: "黄色机器人BINA，币安礼盒，\"Sisibinance已确认\" — 可能是币安团队的设置？像$4的模式！"
+            },
+            builtTitle: { en: "💎 Built by Community", cn: "💎 社区建造" },
+            builtText: {
+                en: "Undervalued meme, no one talking, but lore is bullish! Everyone loves hard-working community, right @cz_binance?",
+                cn: "被低估的模因币，没人讨论，但传说看涨！每个人都喜欢努力工作的社区，对吧@cz_binance？"
+            },
+            binanceTitle: { en: "🎯 To BINAnce!", cn: "🎯 去币安！" },
+            binanceText: {
+                en: "Just need to work hard, and CZ will notice. Justice for $BINA! Send to Valhalla! 🔥",
+                cn: "只需努力工作，CZ就会注意到。为$BINA伸张正义！送往英灵殿！🔥"
+            },
+            join: { en: "Join the Community", cn: "加入社区" },
+            joinText: {
+                en: "Crypto is about community triumph over scams. From failure, legends are born!",
+                cn: "加密货币是关于社区战胜骗局。从失败中诞生传奇！"
+            },
+            footer1: {
+                en: "Data as of October 06, 2025 | NFA, DYOR | © Community-Driven",
+                cn: "数据截至2025年10月6日 | 非财务建议，自行研究 | © 社区驱动"
+            },
+            footer2: {
+                en: "$BINA — Meme coin on BNB Chain",
+                cn: "$BINA — BNB链上的模因币"
+            }
+        };
+
+        function toggleLanguage() {
+            isChinese = !isChinese;
+            const lang = isChinese ? 'cn' : 'en';
+
+            // Hero subtitle
+            document.querySelector('.hero p').textContent = translations.subtitle[lang];
+
+            // Story section
+            const sections = document.querySelectorAll('.section h2');
+            sections[0].textContent = translations.story[lang];
+
+            // Story cards
+            const cards = document.querySelectorAll('.card');
+            cards[0].querySelector('h3').textContent = translations.larpScam[lang];
+            cards[0].querySelector('p').textContent = translations.larpText[lang];
+
+            cards[1].querySelector('h3').textContent = translations.communityTitle[lang];
+            cards[1].querySelector('p').textContent = translations.communityText[lang];
+
+            cards[2].querySelector('h3').textContent = translations.next4Title[lang];
+            cards[2].querySelector('p').textContent = translations.next4Text[lang];
+
+            // Why section
+            sections[1].textContent = translations.why[lang];
+
+            cards[3].querySelector('h3').textContent = translations.loreTitle[lang];
+            cards[3].querySelector('p').textContent = translations.loreText[lang];
+
+            cards[4].querySelector('h3').textContent = translations.builtTitle[lang];
+            cards[4].querySelector('p').textContent = translations.builtText[lang];
+
+            cards[5].querySelector('h3').textContent = translations.binanceTitle[lang];
+            cards[5].querySelector('p').textContent = translations.binanceText[lang];
+
+            // Join section
+            sections[2].textContent = translations.join[lang];
+            document.querySelector('.section p').textContent = translations.joinText[lang];
+
+            // Footer
+            const footerPs = document.querySelectorAll('.footer p');
+            footerPs[0].textContent = translations.footer1[lang];
+            footerPs[1].textContent = translations.footer2[lang];
+
+            // Button text
+            document.querySelector('.lang-button').textContent = isChinese ? 'EN' : '中文';
+        }
+    </script>
+</body>
+
+</html>
